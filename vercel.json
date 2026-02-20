@@ -1,0 +1,17 @@
+{
+  "rewrites": [
+    { "source": "/api/polymarket/:path*", "destination": "https://gamma-api.polymarket.com/:path*" },
+    { "source": "/api/kalshi/:path*", "destination": "https://api.elections.kalshi.com/:path*" },
+    { "source": "/api/opinion/:path*", "destination": "https://proxy.opinion.trade:8443/api/bsc/api/v2/:path*" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Cache-Control", "value": "public, s-maxage=30, stale-while-revalidate=60" }
+      ]
+    }
+  ]
+}

@@ -312,13 +312,15 @@ export class GameScene extends Phaser.Scene {
         const enemyBody = e.body as Phaser.Physics.Arcade.Body
 
         if (p.hasStar) {
-          // Star: kill everything
-          e.stomp()
-          this.addScore(200)
+          // Star: kill everything (only score once per enemy)
+          if (e.alive) {
+            e.stomp()
+            this.addScore(200)
+          }
           return
         }
 
-        if (playerBody.velocity.y > 0 && p.y < e.y) {
+        if (playerBody.velocity.y > 0 && p.y < e.y && e.alive) {
           // Stomp enemy from above
           e.stomp()
           playerBody.setVelocityY(-300)

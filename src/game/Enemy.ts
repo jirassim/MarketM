@@ -8,7 +8,7 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite {
   public enemyType: EnemyType
   public marketData: UnifiedMarket | null = null
   private baseSpeed: number
-  private alive = true
+  public alive = true
   private direction = -1
   private labelText: Phaser.GameObjects.Text | null = null
   private patrolLeft: number | null = null

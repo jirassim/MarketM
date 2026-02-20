@@ -31,8 +31,9 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     scene.physics.add.existing(this)
 
     const body = this.body as Phaser.Physics.Arcade.Body
-    body.setGravityY(GRAVITY * 0.5)
+    body.setGravityY(GRAVITY * 0.3)
     body.setMaxVelocityY(900)
+    body.setMaxVelocityX(PLAYER_SPEED * 2)
     body.setSize(24, 44)
     body.setOffset(4, 2)
 
@@ -84,8 +85,13 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
       body.setVelocityX(speed)
       this.setFlipX(false)
     } else {
-      body.setVelocityX(body.velocity.x * 0.8)
-      if (Math.abs(body.velocity.x) < 10) body.setVelocityX(0)
+      // Instant stop on ground, quick stop in air
+      if (onGround) {
+        body.setVelocityX(0)
+      } else {
+        body.setVelocityX(body.velocity.x * 0.85)
+        if (Math.abs(body.velocity.x) < 15) body.setVelocityX(0)
+      }
     }
 
     // Duck/slide

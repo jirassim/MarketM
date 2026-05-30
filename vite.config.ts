@@ -1,13 +1,29 @@
 import { defineConfig } from 'vite'
 
+const polymarketEndpoints = {
+  gamma: 'https://gamma-api.polymarket.com',
+  data: 'https://data-api.polymarket.com',
+  clob: 'https://clob.polymarket.com',
+}
+
 export default defineConfig({
   server: {
     port: 3000,
     proxy: {
-      '/api/polymarket': {
-        target: 'https://gamma-api.polymarket.com',
+      '/api/polymarket/gamma': {
+        target: polymarketEndpoints.gamma,
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api\/polymarket/, ''),
+        rewrite: (path) => path.replace(/^\/api\/polymarket\/gamma/, ''),
+      },
+      '/api/polymarket/data': {
+        target: polymarketEndpoints.data,
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/polymarket\/data/, ''),
+      },
+      '/api/polymarket/clob': {
+        target: polymarketEndpoints.clob,
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/polymarket\/clob/, ''),
       },
       '/api/kalshi': {
         target: 'https://api.elections.kalshi.com',

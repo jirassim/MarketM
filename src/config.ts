@@ -64,5 +64,28 @@ export const TICKER_REFRESH_INTERVAL = 30000 // 30s
 export const API_TIMEOUT = 10000 // 10s timeout
 export const CACHE_TTL = 30000 // 30s cache
 
+export const POLYMARKET_API_ENDPOINTS = {
+  gamma: 'https://gamma-api.polymarket.com',
+  data: 'https://data-api.polymarket.com',
+  clob: 'https://clob.polymarket.com',
+} as const
+
+export const POLYMARKET_PROXY_ENDPOINTS = {
+  gamma: '/api/polymarket/gamma',
+  data: '/api/polymarket/data',
+  clob: '/api/polymarket/clob',
+} as const
+
+export const POLYMARKET_COLLATERAL_CURRENCY = 'pUSD'
+
+export const REAL_TRADING_ENABLED = false
+
+export const POLYMARKET_TRADING_CONFIG = {
+  enabled: REAL_TRADING_ENABLED,
+  mode: 'disabled-read-only-viewer',
+  collateralCurrency: POLYMARKET_COLLATERAL_CURRENCY,
+  clobEndpoint: POLYMARKET_API_ENDPOINTS.clob,
+} as const
+
 export const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || ''
 export const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || ''

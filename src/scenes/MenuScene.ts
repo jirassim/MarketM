@@ -321,6 +321,7 @@ export class MenuScene extends Phaser.Scene {
     const info = [
       'Real prediction market data from:',
       '• POLYMARKET (gamma-api.polymarket.com)',
+      '  pUSD collateral, read-only viewer mode',
       '• KALSHI (trading-api.kalshi.com)',
       '• OPINION TRADE (opinion.trade)',
       '',

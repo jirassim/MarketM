@@ -2,11 +2,53 @@ import { createClient } from '@supabase/supabase-js'
 import type { LeaderboardEntry } from '../types'
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../config'
 
-let supabase: ReturnType<typeof createClient> | null = null
+type LeaderboardRow = LeaderboardEntry & {
+  id: string
+  created_at: string
+}
+
+type Database = {
+  public: {
+    Tables: {
+      leaderboard: {
+        Row: LeaderboardRow
+        Insert: Omit<LeaderboardRow, 'id' | 'created_at'> & {
+          id?: string
+          created_at?: string
+        }
+        Update: Partial<LeaderboardRow>
+        Relationships: []
+      }
+    }
+    Views: {}
+    Functions: {}
+    Enums: {}
+    CompositeTypes: {}
+  }
+}
+
+type SupabaseAppClient = {
+  from: (table: 'leaderboard') => {
+    insert: (values: Database['public']['Tables']['leaderboard']['Insert'][]) => Promise<{ error: unknown }>
+    select: (columns: string) => {
+      eq: (column: string, value: string) => {
+        order: (column: string, options: { ascending: boolean }) => {
+          limit: (count: number) => Promise<{ data: LeaderboardRow[] | null; error: unknown }>
+        }
+      }
+      order: (column: string, options: { ascending: boolean }) => {
+        limit: (count: number) => Promise<{ data: LeaderboardRow[] | null; error: unknown }>
+      }
+    }
+  }
+}
+
+let supabase: SupabaseAppClient | null = null
+const createSupabaseClient = createClient as unknown as (url: string, key: string) => SupabaseAppClient
 
 function getClient() {
   if (!supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
-    supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    supabase = createSupabaseClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   }
   return supabase
 }
@@ -15,7 +57,7 @@ export async function submitScore(entry: LeaderboardEntry): Promise<boolean> {
   const client = getClient()
   if (!client) return false
 
-  const row: Record<string, unknown> = {
+  const row: Database['public']['Tables']['leaderboard']['Insert'] = {
     username: entry.username,
     score: entry.score,
     insight_score: entry.insight_score,

@@ -14,6 +14,7 @@ export interface UnifiedMarket {
   volume: number
   volume24h?: number
   liquidity?: number
+  collateralCurrency?: 'pUSD' | 'USD'
   category?: string
   endDate?: string
   url: string
@@ -103,6 +104,8 @@ export interface PolymarketEvent {
     volume: number
     liquidity: number
     endDate: string
+    clobTokenIds?: string
+    conditionId?: string
   }>
 }
 

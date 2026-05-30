@@ -57,8 +57,7 @@ export class HUD {
         fontSize: '6px', fontFamily: "'Press Start 2P', monospace", color: p.color
       }).setScrollFactor(0).setDepth(101)
       this.scene.add.text(sx, 16, '0', {
-        fontSize: '10px', fontFamily: "'Press Start 2P', monospace", color: p.color,
-        name: `coins_${p.key}`
+        fontSize: '10px', fontFamily: "'Press Start 2P', monospace", color: p.color
       }).setScrollFactor(0).setDepth(101).setName(`coins_${p.key}`)
     })
 
@@ -214,7 +213,7 @@ export class HUD {
 
     // Platform comparison table
     const platforms: Array<{ key: string; label: string; color: string; desc: string }> = [
-      { key: 'polymarket', label: 'POLYMARKET', color: '#3498db', desc: 'USDC-collateralized on Polygon.\nTraders bet real $ on outcomes.\n2% fee. Resolves via UMA oracle.' },
+      { key: 'polymarket', label: 'POLYMARKET', color: '#3498db', desc: 'pUSD-collateralized on Polygon.\nTraders bet real $ on outcomes.\n2% fee. Resolves via UMA oracle.' },
       { key: 'kalshi', label: 'KALSHI', color: '#e74c3c', desc: 'CFTC-regulated US exchange.\nLegal event contracts, $0.01-$1.\nSettles via official public data.' },
       { key: 'opinion', label: 'OPINION.TRADE', color: '#9b59b6', desc: 'BSC-based community platform.\nCrowd-sourced predictions.\nSettles via community consensus.' },
     ]

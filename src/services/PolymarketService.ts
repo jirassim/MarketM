@@ -1,7 +1,12 @@
 import type { UnifiedMarket, PolymarketEvent } from '../types'
-import { API_TIMEOUT, CACHE_TTL } from '../config'
+import {
+  API_TIMEOUT,
+  CACHE_TTL,
+  POLYMARKET_COLLATERAL_CURRENCY,
+  POLYMARKET_PROXY_ENDPOINTS,
+} from '../config'
 
-const BASE_URL = '/api/polymarket'
+const BASE_URL = POLYMARKET_PROXY_ENDPOINTS.gamma
 
 interface Cache {
   data: UnifiedMarket[]
@@ -18,7 +23,7 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   ])
 }
 
-function normalizeEvent(event: PolymarketEvent): UnifiedMarket | null {
+export function normalizePolymarketEvent(event: PolymarketEvent): UnifiedMarket | null {
   if (!event.markets || event.markets.length === 0) return null
   const market = event.markets[0]
 
@@ -28,7 +33,7 @@ function normalizeEvent(event: PolymarketEvent): UnifiedMarket | null {
     const prices = JSON.parse(market.outcomePrices || '[0.5,0.5]')
     outcomes = labels.map((label: string, i: number) => ({
       label,
-      price: parseFloat(prices[i] || '0'),
+      price: Number.parseFloat(String(prices[i] ?? '0')),
     }))
   } catch {
     outcomes = [{ label: 'Yes', price: 0.5 }, { label: 'No', price: 0.5 }]
@@ -49,8 +54,13 @@ function normalizeEvent(event: PolymarketEvent): UnifiedMarket | null {
     volume: event.volume || 0,
     volume24h: event.volume24hr || 0,
     probability,
+    collateralCurrency: POLYMARKET_COLLATERAL_CURRENCY,
     url: `https://polymarket.com/event/${event.slug || event.id}`,
   }
+}
+
+export function resetPolymarketCacheForTests(): void {
+  cache = null
 }
 
 export async function fetchPolymarketMarkets(limit = 20): Promise<UnifiedMarket[]> {
@@ -68,7 +78,7 @@ export async function fetchPolymarketMarkets(limit = 20): Promise<UnifiedMarket[
   const events: PolymarketEvent[] = await res.json()
 
   const markets = events
-    .map(normalizeEvent)
+    .map(normalizePolymarketEvent)
     .filter((m): m is UnifiedMarket => m !== null)
     .slice(0, limit)
 
